@@ -99,3 +99,22 @@ fn all_files() -> Result<(), Box<dyn error::Error>> {
     assert!(text.contains("ignore_me"));
     Ok(())
 }
+
+#[test]
+fn missing_root_is_an_error() -> Result<(), Box<dyn error::Error>> {
+    let missing = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("fixtures")
+        .join("no-such-directory");
+    assert!(!missing.exists());
+
+    for flags in &[&[][..], &["--all"][..], &["--json"][..]] {
+        let output = process::Command::cargo_bin("tre")?
+            .args(*flags)
+            .arg(&missing)
+            .output()?;
+        assert!(!output.status.success(), "unexpected success with {:?}", flags);
+        assert!(output.stdout.is_empty());
+        assert!(str::from_utf8(&output.stderr)?.contains("no-such-directory"));
+    }
+    Ok(())
+}
