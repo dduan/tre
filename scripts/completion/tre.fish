@@ -5,7 +5,7 @@ complete -c tre -s c -l color -d 'When to color the output. `automatic` means wh
 complete -c tre -s h -l help -d 'Print help information'
 complete -c tre -s V -l version -d 'Print version information'
 complete -c tre -s a -l all -d 'Print all files and directories, including hidden ones'
-complete -c tre -s s -l simple -d 'Use normal print despite gitignore settings. \'-a\' has higher priority'
+complete -c tre -s s -l simple -d 'Bypass Git and skip dot-prefixed names. -a takes precedence'
 complete -c tre -s d -l directories -d 'Only list directories in output'
 complete -c tre -s j -l json -d 'Output JSON instead of tree diagram'
 complete -c tre -s p -l portable -d 'Generate portable (absolute) paths for editor aliases. By default, aliases use relative paths for better performance'
