@@ -24,7 +24,7 @@ pub struct Interface {
     /// Print all files and directories, including hidden ones.
     #[clap(long, short, parse(from_flag))]
     pub all: bool,
-    /// Use normal print despite gitignore settings. '-a' has higher priority.
+    /// Bypass Git and skip dot-prefixed names. -a takes precedence.
     #[cfg(not(target_os = "windows"))]
     #[clap(long, short, parse(from_flag))]
     pub simple: bool,

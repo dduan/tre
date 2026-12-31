@@ -180,10 +180,15 @@ OPTIONS:
     -l, --limit <LIMIT>         Limit depth of the tree in output
     -p, --portable              Generate portable (absolute) paths for editor aliases. By default,
                                 aliases use relative paths for better performance
-    -s, --simple                Use normal print despite gitignore settings. '-a' has higher
-                                priority
+    -s, --simple                Bypass Git and skip dot-prefixed names. -a takes precedence
     -V, --version               Print version information
 ```
+
+On Unix, `tre -s` walks the directory without consulting Git and skips files
+and directories whose names start with a dot. For example, if Git tracks
+`.gitignore` and ignores an untracked file named `build.log`, `tre` shows
+`.gitignore` and skips `build.log`. With `tre -s`, you see `build.log` instead.
+Use `tre -a` to show both. It takes precedence over `-s`.
 
 If you like the editor aliasing feature, you may want to check out [ea][].
 

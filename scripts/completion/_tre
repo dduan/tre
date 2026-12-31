@@ -29,8 +29,8 @@ _tre() {
 '--version[Print version information]' \
 '-a[Print all files and directories, including hidden ones]' \
 '--all[Print all files and directories, including hidden ones]' \
-'-s[Use normal print despite gitignore settings. '\''-a'\'' has higher priority]' \
-'--simple[Use normal print despite gitignore settings. '\''-a'\'' has higher priority]' \
+'-s[Bypass Git and skip dot-prefixed names. -a takes precedence]' \
+'--simple[Bypass Git and skip dot-prefixed names. -a takes precedence]' \
 '-d[Only list directories in output]' \
 '--directories[Only list directories in output]' \
 '-j[Output JSON instead of tree diagram]' \
